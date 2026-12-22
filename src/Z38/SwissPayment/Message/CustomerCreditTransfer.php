@@ -19,6 +19,9 @@ class CustomerCreditTransfer extends AbstractMessage
     public const SPS_2021 = 'SPS-2021';
     // SPS-2022+ (ISO20022 version 2019)
     public const SPS_2022 = 'SPS-2022';
+    // Version of the SPS Implementation Guidelines (pain.001) implemented by this library,
+    // in "nnnn" format (major on 2 digits, minor on 2 digits): 0203 = IG version 2.3 (SPS 2026)
+    public const SPS_IG_VERSION = '0203';
 
     /**
      * @var string
@@ -217,7 +220,7 @@ class CustomerCreditTransfer extends AbstractMessage
 
             $otherSpsIgVersion = $doc->createElement('Othr');
             $otherSpsIgVersion->appendChild($doc->createElement('ChanlTp', 'SPSV'));
-            $otherSpsIgVersion->appendChild($doc->createElement('Id', '0200'));
+            $otherSpsIgVersion->appendChild($doc->createElement('Id', self::SPS_IG_VERSION));
             $root->appendChild($otherSpsIgVersion);
         }
 

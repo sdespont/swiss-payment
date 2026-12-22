@@ -360,6 +360,10 @@ class CustomerCreditTransferTest extends TestCase
 
         $ctrlSum = $xpath->evaluate('string(//pain001:GrpHdr/pain001:CtrlSum)');
         self::assertEquals('7010.001', $ctrlSum);
+
+        $spsIgVersion = $xpath->evaluate('string(//pain001:GrpHdr/pain001:InitgPty/pain001:CtctDtls/pain001:Othr[pain001:ChanlTp="SPSV"]/pain001:Id)');
+        self::assertEquals(CustomerCreditTransfer::SPS_IG_VERSION, $spsIgVersion);
+        self::assertEquals('0203', $spsIgVersion);
     }
 
     public function testGetPaymentCount()
