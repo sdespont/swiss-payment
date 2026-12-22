@@ -1,5 +1,9 @@
 # SwissPayment Changelog
 
+## Unreleased
+
+  * Fix SPS IG version (`SPSV`) sent in contact details: `0203` (IG 2.3, SPS 2026) instead of `0200`
+
 ## 3.0.1 (2025-08-18)
 
   * Improves fixed REGEX
